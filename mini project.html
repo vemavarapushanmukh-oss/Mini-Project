@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthCare Plus</title>
+
+<!-- INTERNAL CSS -->
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #444;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 25px;
+    color: #087fba;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #05b8a6;
+}
+
+nav a {
+    text-decoration: none;
+    margin: 0 10px;
+    color: #17324d;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #05b8a6;
+}
+
+.menu {
+    display: none;
+    font-size: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* SLIDER */
+
+.hero {
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+    background: #17324d;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    opacity: 0;
+    transition: 0.8s;
+    pointer-events: none;
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #071d3580;
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #05b8a6;
+    color: white;
+    padding: 12px 25px;
+    display: inline-block;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #087fba;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 12px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: white;
+}
+
+.dot.active {
+    background: #05b8a6;
+}
+
+/* SECTIONS */
+
+section.content {
+    padding: 70px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #05b8a6;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    color: #17324d;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.light {
+    background: #f0f9fc;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.about img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #087fba;
+    margin-bottom: 15px;
+}
+
+.about ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.about li {
+    margin-bottom: 8px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #087fba;
+    margin: 15px 0;
+}
+
+.card p {
+    padding: 0 15px 20px;
+}
+
+/* HEALTH INFORMATION */
+
+.health {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.health-item {
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.health-item img {
+    width: 40%;
+    object-fit: cover;
+}
+
+.health-item div {
+    padding: 20px;
+}
+
+.health-item h3 {
+    color: #087fba;
+    margin-bottom: 8px;
+}
+
+/* TIPS */
+
+.tips {
+    background: linear-gradient(120deg, #087fba, #05b8a6);
+    color: white;
+}
+
+.tips .heading h2,
+.tips .heading span {
+    color: white;
+}
+
+.tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tip {
+    background: white;
+    color: #17324d;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.tip h3 {
+    margin: 10px;
+}
+
+/* CONTACT */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* FOOTER */
+
+footer {
+    background: #17324d;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 768px) {
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+    }
+
+    nav.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        padding: 10px;
+    }
+
+    .hero {
+        height: 450px;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .about,
+    .cards,
+    .health,
+    .tip-grid,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .health-item {
+        flex-direction: column;
+    }
+
+    .health-item img {
+        width: 100%;
+        height: 180px;
+    }
+
+    section.content {
+        padding: 50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">💙 HealthCare<span>Plus</span></div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#health">Health Info</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+
+<!-- HOME SLIDER -->
+<section class="hero" id="home">
+
+    <div class="slide active"
+    style="background-image:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600')">
+        <div class="hero-content">
+            <h1>Your Health Is Our Priority</h1>
+            <p>Learn about healthcare, disease prevention and healthy living.</p>
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </div>
+
+    <div class="slide"
+    style="background-image:url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1600')">
+        <div class="hero-content">
+            <h1>Care For Every Generation</h1>
+            <p>Discover medical knowledge and wellness information.</p>
+            <a href="#services" class="btn">Our Services</a>
+        </div>
+    </div>
+
+    <div class="slide"
+    style="background-image:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600')">
+        <div class="hero-content">
+            <h1>Better Health Better Life</h1>
+            <p>Build a healthier future with awareness and education.</p>
+            <a href="#health" class="btn">Read More</a>
+        </div>
+    </div>
+
+    <button class="slider-btn prev" id="prevBtn">❮</button>
+    <button class="slider-btn next" id="nextBtn">❯</button>
+    <div class="dots" id="dots"></div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="content" id="about">
+    <div class="heading">
+        <span>ABOUT US</span>
+        <h2>Welcome To HealthCare Plus</h2>
+        <p>Your health is your greatest wealth.</p>
+    </div>
+
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=900"
+        alt="Healthcare professional">
+
+        <div>
+            <h2>Healthcare For Everyone</h2>
+            <p>HealthCare Plus is an educational website that provides information about healthcare, medical awareness, disease prevention and healthy lifestyles.</p>
+            <ul>
+                <li>✔ Medical awareness</li>
+                <li>✔ Disease prevention</li>
+                <li>✔ Healthy food habits</li>
+                <li>✔ Fitness and wellness</li>
+                <li>✔ Healthcare education</li>
+            </ul>
+            <a href="#health" class="btn">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="content light" id="services">
+    <div class="heading">
+        <span>OUR SERVICES</span>
+        <h2>Healthcare Services</h2>
+        <p>Explore important healthcare areas.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600" alt="General care">
+            <h3>General Healthcare</h3>
+            <p>Information about regular health checkups and wellness.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600" alt="Laboratory">
+            <h3>Laboratory</h3>
+            <p>Understand diagnostic tests and medical reports.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600" alt="Heart health">
+            <h3>Heart Care</h3>
+            <p>Learn about heart health and prevention.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="Nutrition">
+            <h3>Nutrition</h3>
+            <p>Learn about balanced meals and healthy eating.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Fitness">
+            <h3>Fitness</h3>
+            <p>Understand the benefits of physical activity.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Consultation">
+            <h3>Consultation</h3>
+            <p>Learn why professional medical guidance is important.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="content" id="doctors">
+    <div class="heading">
+        <span>MEDICAL TEAM</span>
+        <h2>Medical Specializations</h2>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600" alt="General physician">
+            <h3>General Physician</h3>
+            <p>Primary healthcare and general medical care.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600" alt="Cardiologist">
+            <h3>Cardiologist</h3>
+            <p>Heart and cardiovascular healthcare.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600" alt="Pediatrician">
+            <h3>Pediatrician</h3>
+            <p>Medical care for children.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HEALTH INFORMATION -->
+<section class="content light" id="health">
+    <div class="heading">
+        <span>HEALTH AWARENESS</span>
+        <h2>Important Health Information</h2>
+        <p>Understand common health conditions.</p>
+    </div>
+
+    <div class="health">
+
+        <article class="health-item">
+            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600" alt="Heart health">
+            <div>
+                <h3>Heart Disease</h3>
+                <p>Heart diseases affect the cardiovascular system. Healthy lifestyle choices, medical checkups and professional guidance can help reduce risk.</p>
+            </div>
+        </article>
+
+        <article class="health-item">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Diabetes awareness">
+            <div>
+                <h3>Diabetes</h3>
+                <p>Diabetes is a condition involving blood glucose regulation. Regular screening and appropriate medical care are important.</p>
+            </div>
+        </article>
+
+        <article class="health-item">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="Nutrition">
+            <div>
+                <h3>Healthy Nutrition</h3>
+                <p>Eat a variety of vegetables, fruits, whole grains and protein sources for balanced nutrition.</p>
+            </div>
+        </article>
+
+        <article class="health-item">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Physical activity">
+            <div>
+                <h3>Physical Fitness</h3>
+                <p>Regular physical activity supports physical fitness, mobility and overall wellbeing.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- HEALTH TIPS -->
+<section class="content tips">
+    <div class="heading">
+        <span>DAILY HEALTH</span>
+        <h2>Healthy Lifestyle Tips</h2>
+    </div>
+
+    <div class="tip-grid">
+        <div class="tip">💧<h3>Drink Water</h3><p>Stay hydrated throughout the day.</p></div>
+        <div class="tip">🥗<h3>Healthy Food</h3><p>Eat balanced and nutritious meals.</p></div>
+        <div class="tip">🏃<h3>Exercise</h3><p>Stay physically active.</p></div>
+        <div class="tip">😴<h3>Sleep</h3><p>Maintain a regular sleep schedule.</p></div>
+        <div class="tip">🧼<h3>Hygiene</h3><p>Maintain personal cleanliness.</p></div>
+        <div class="tip">🩺<h3>Checkups</h3><p>Consult healthcare professionals.</p></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="content light" id="contact">
+    <div class="heading">
+        <span>CONTACT US</span>
+        <h2>Get In Touch</h2>
+    </div>
+
+    <div class="contact">
+        <div>
+            <h2>Contact Information</h2>
+            <p>📍 Healthcare Information Project</p>
+            <p>📧 healthcare@example.com</p>
+            <p>📞 +91 00000 00000</p>
+        </div>
+
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            <p id="message" role="status"></p>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h2>💙 HealthCare Plus</h2>
+    <p>Healthcare Awareness | Medical Education | Healthy Life</p>
+    <br>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <br><br>
+    <p>© 2026 HealthCare Plus. All Rights Reserved.</p>
+    <small>Educational information only. Not a substitute for professional medical advice.</small>
+</footer>
+
+<!-- INTERNAL JAVASCRIPT -->
+<script>
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+let currentSlide = 0;
+let timer;
+
+slides.forEach((slide, index) => {
+    let dot = document.createElement("button");
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "Slide " + (index + 1));
+
+    dot.addEventListener("click", () => {
+        showSlide(index);
+        startSlider();
+    });
+
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+}
+
+function startSlider() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 4000);
+}
+
+document.getElementById("nextBtn").onclick = () => {
+    showSlide(currentSlide + 1);
+    startSlider();
+};
+
+document.getElementById("prevBtn").onclick = () => {
+    showSlide(currentSlide - 1);
+    startSlider();
+};
+
+showSlide(0);
+startSlider();
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", () => {
+    navbar.classList.toggle("show");
+});
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        navbar.classList.remove("show");
+    });
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+    "Thank you! Your message has been submitted in this demo.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
